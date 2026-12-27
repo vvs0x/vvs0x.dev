@@ -138,6 +138,18 @@ export default function EntryDetail({ collection }: { collection: Collection }) 
                   ))}
                 </ul>
               )}
+              {section.images?.map((image) => (
+                <figure key={image.src} className={styles.figure}>
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                    className={image.invertOnLight ? styles.invertOnLight : undefined}
+                  />
+                </figure>
+              ))}
             </section>
           ))}
 

@@ -193,6 +193,21 @@
   color: var(--color-text-muted);
 }
 
+/* Image at the end of a section, as wide as the text. */
+.figure {
+  margin-top: var(--gap-body);
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+}
+
+/* White line art on a transparent background: dark strokes on the light page. */
+:global(:root:not([data-theme='dark'])) .invertOnLight {
+  filter: invert(1);
+}
+
 /* ----- Links ----- */
 
 .links {

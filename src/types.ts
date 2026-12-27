@@ -3,6 +3,8 @@ export interface EntryImage {
   alt: string;
   width: number;
   height: number;
+  /** White line art on a transparent background: drawn in dark ink on the light page. */
+  invertOnLight?: boolean;
 }
 
 export interface EntryLink {
@@ -16,6 +18,8 @@ export interface EntrySection {
   paragraphs: string[];
   /** Optional bullet list, shown after the paragraphs. */
   list?: string[];
+  /** Optional images, shown at the end of the section, one below the other. */
+  images?: EntryImage[];
 }
 
 /**
