@@ -1,6 +1,6 @@
 /*
- * Start page: an ASCII black hole fills the screen below the navbar, with
- * the name bottom left.
+ * Start page: an ASCII picture fills the screen below the navbar, with the
+ * name bottom left: the black hole on wide screens, the night sky on phones.
  */
 .hero {
   position: relative;
@@ -31,6 +31,20 @@
   opacity: 1;
 }
 
+/* Phones: the sky fills the viewport below the navbar exactly, so the start
+   page does not scroll, and it does not react to touch. */
+@media (max-width: 40em) {
+  .hero {
+    min-height: 0;
+    height: calc(100vh - var(--nav-height));
+    height: calc(100dvh - var(--nav-height));
+  }
+
+  .stage {
+    pointer-events: none;
+  }
+}
+
 /* ----- Text ----- */
 
 /* Same inset as the navbar content, so the name lines up with the logo.
@@ -52,11 +66,11 @@
   text-wrap: balance;
 }
 
-/* Always one line. On narrow phones the size shrinks until the sentence fits
-   between the gutters: 21 is its length in em (20.8 in APK Protocol), so
-   update it when the sentence changes. */
+/* Always one line. On narrow phones the size shrinks until the text fits
+   between the gutters: 7 is its length in em (about 6.2 in APK Protocol), so
+   update it when the text changes. */
 .lede {
-  font-size: min(clamp(1.05rem, 1.35vw, 1.3rem), (100vw - 2 * var(--gutter)) / 21);
+  font-size: min(clamp(1.05rem, 1.35vw, 1.3rem), (100vw - 2 * var(--gutter)) / 7);
   line-height: 1.45;
   white-space: nowrap;
   color: var(--color-text-muted);

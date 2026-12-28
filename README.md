@@ -20,7 +20,7 @@ All content lives in `src/data/`:
 - `projects.ts` feeds the Projects grid and `/projects/<id>`.
 - `playground.ts` feeds the Playground grid and `/playground/<id>`.
 
-The start page (`/`) shows a black hole in ASCII characters, a three.js scene in `src/components/hero/blackHole.ts`; drag to turn it. Its settings sit at the top of that file. The About page lives at `/about`.
+The start page (`/`) shows a black hole in ASCII characters, a three.js scene in `src/components/hero/blackHole.ts`; drag to turn it. Its settings sit at the top of that file. On phones (≤ 40em) it shows a quiet ASCII night sky with Las Tres Marías instead (`nightSky.ts`): twinkling stars and now and then a meteor, no scrolling. The About page lives at `/about`.
 
 An entry with a `body` gets a detail page and its card becomes a link. The `body` is a list of sections, each with a `heading` and its `paragraphs`; the headings form the side menu of the detail page. An entry without a body is a placeholder: its card is not clickable. Optional fields: `image` (put the file in `public/images/`, sizes in `CLAUDE.md`), `color` (swatch when there is no image), `links` (shown below the body).
 

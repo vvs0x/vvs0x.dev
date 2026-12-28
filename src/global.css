@@ -111,6 +111,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Start page on phones: the night-sky hero fills the viewport and keeps it
+   from scrolling (set by Hero.tsx, removed when the page is left). The
+   mobile menu still scrolls inside its own fixed layer. */
+html[data-scroll-lock] {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   font-family: var(--font-sans);
   font-weight: 400;
