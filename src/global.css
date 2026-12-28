@@ -20,10 +20,6 @@
   /* Card hover. Must stay lighter than --color-border (darker in dark mode),
      otherwise the grid lines vanish into the hovered card. */
   --color-surface-hover: #f4f4f4;
-  /* Contour lines on the start page (lossSurface.ts); every fifth line is
-     an index line, drawn a little darker. */
-  --color-contour: #cdcdcd;
-  --color-contour-index: #a8a8a8;
   /* Light / dark switch in the navbar. */
   --toggle-track: #f1f2f4;
   --toggle-border: #e2e3e7;
@@ -74,8 +70,6 @@
   --color-text-muted: #9a9ba3;
   --color-border: #2b2c33;
   --color-surface-hover: #1d1e24;
-  --color-contour: #2e2f37;
-  --color-contour-index: #464855;
   --toggle-track: #1f2026;
   --toggle-border: #393a41;
   --toggle-knob: #000000;

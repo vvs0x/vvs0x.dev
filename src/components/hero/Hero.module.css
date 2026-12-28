@@ -1,12 +1,12 @@
 /*
- * Start page: a loss surface in 3D fills the screen below the navbar. Name
- * bottom left, live readout bottom right; on phones they stack.
+ * Start page: an ASCII black hole fills the screen below the navbar, with
+ * the name bottom left.
  */
 .hero {
   position: relative;
   min-height: max(30rem, calc(100vh - var(--nav-height)));
   min-height: max(30rem, calc(100svh - var(--nav-height)));
-  /* The surface is opaque, so the hero stops at the frame rules, like the
+  /* The picture is opaque, so the hero stops at the frame rules, like the
      navbar line. */
   margin-inline: var(--rule-inset);
   overflow: hidden;
@@ -18,15 +18,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* With a mouse, a click on the surface starts a new descent there. Same
-   query as in lossSurface.ts; touch screens get no click. */
-@media (hover: hover) and (pointer: fine) {
-  .stage {
-    cursor: crosshair;
-  }
-}
-
-/* three.js loads as its own file; the surface fades in once it has drawn. */
+/* three.js loads as its own file; the picture fades in once it has drawn. */
 .stage canvas {
   display: block;
   width: 100%;
@@ -42,24 +34,15 @@
 /* ----- Text ----- */
 
 /* Same inset as the navbar content, so the name lines up with the logo.
-   Clicks pass through to the surface. */
-.foot {
+   Dragging passes through to the picture. */
+.intro {
   position: absolute;
   right: calc(var(--gutter) - var(--rule-inset));
   bottom: var(--gutter);
   left: calc(var(--gutter) - var(--rule-inset));
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.75rem 3rem;
-  pointer-events: none;
-}
-
-.intro {
   display: grid;
   gap: 1.1rem;
-  min-width: 0;
+  pointer-events: none;
 }
 
 .name {
@@ -77,86 +60,4 @@
   line-height: 1.45;
   white-space: nowrap;
   color: var(--color-text-muted);
-}
-
-/* What the surface shows, styled like the category labels on the cards. */
-.legend {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-  line-height: 1.5;
-  text-align: right;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.legend::before {
-  content: '// ';
-}
-
-/* Phones: the label moves to the top edge, where there is no text, and the
-   name stays at the bottom, like the label and text on the About page. */
-@media (max-width: 40em) {
-  .foot {
-    top: var(--gutter);
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    justify-content: space-between;
-  }
-
-  .legend {
-    order: -1;
-    text-align: left;
-  }
-}
-
-/* ----- End of a descent: a cross and what was found there ----- */
-
-/* Placed by lossSurface.ts with a transform onto the minimum. */
-.marker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.marker::before,
-.marker::after {
-  content: '';
-  position: absolute;
-  top: -0.75px;
-  left: -7px;
-  width: 14px;
-  height: 1.5px;
-  background: var(--color-text);
-}
-
-.marker::before {
-  transform: rotate(45deg);
-}
-
-.marker::after {
-  transform: rotate(-45deg);
-}
-
-.marker span {
-  position: absolute;
-  bottom: 6px;
-  left: 12px;
-  padding-inline: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-text-muted);
-  background: var(--color-bg);
-}
-
-/* Near the right edge the label goes to the left of the cross. */
-.marker[data-flip] span {
-  right: 12px;
-  left: auto;
 }
